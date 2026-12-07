@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Анализатор логов</title>
+  <link rel="icon" href="data:,">
+  <script src="app.js" defer></script>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 1200px; margin: 20px auto; padding: 0 15px; color: #222; }
+    h1 { font-size: 26px; }
+    h2 { font-size: 20px; }
+    textarea { width: 100%; height: 245px; box-sizing: border-box; padding: 8px; margin: 8px 0; font: 13px monospace; }
+    button, select, input { padding: 6px; font: inherit; margin: 3px 4px 3px 0; }
+    button { cursor: pointer; }
+    #summary, #anonymous { border: 1px solid #bbb; padding: 12px; white-space: pre-wrap; line-height: 1.5; }
+    #anonymous { font: 13px/1.6 monospace; overflow-wrap: anywhere; min-height: 40px; }
+    .table-wrap { overflow-x: auto; margin: 12px 0; }
+    table { border-collapse: collapse; width: 100%; font-size: 13px; }
+    th, td { border: 1px solid #bbb; padding: 8px; text-align: left; overflow-wrap: anywhere; }
+    .warn { background: #fff3cd; }
+    .error { background: #f8d7da; }
+    #search { width: 260px; }
+  </style>
+</head>
+<body>
+  <h1>Анализатор серверных логов</h1>
+  <label for="source">Исходные логи</label>
+  <textarea id="source" spellcheck="false"></textarea>
+  <button id="sample" type="button">Вставить тестовые логи</button>
+  <button id="parse" type="button">Разобрать логи</button>
+  <button id="anonymize" type="button">Обезличить логи</button>
+  <h2>Статистика</h2>
+  <div id="summary" role="status">Логи ещё не разобраны</div>
+  <h2>Фильтры</h2>
+  <label for="level">Уровень</label>
+  <select id="level">
+    <option value="">Все</option>
+    <option>INFO</option>
+    <option>WARN</option>
+    <option>ERROR</option>
+  </select>
+  <label for="status">Статус</label>
+  <select id="status">
+    <option value="">Все</option>
+    <option value="2">2xx</option>
+    <option value="4">4xx</option>
+    <option value="5">5xx</option>
+  </select>
+  <label for="search">Поиск</label>
+  <input id="search" type="search" placeholder="IP, путь или сообщение">
+  <p id="shown">Показано записей: 0</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Время</th><th>Уровень</th><th>IP</th><th>Метод</th><th>Путь</th><th>Статус</th><th>Время, ms</th><th>Сообщение</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <h2>Обезличенные логи</h2>
+  <div id="anonymous"></div>
+  <button id="copy" type="button" disabled>Копировать результат</button>
+  <span id="copy-status" role="status"></span>
+</body>
+</html>
